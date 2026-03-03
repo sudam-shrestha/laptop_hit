@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tap Your Laptop 👊</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #0f0f1a, #1a1a2e);
+            color: #e0e0ff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 0.8rem;
+            text-shadow: 0 0 20px rgba(100, 200, 255, 0.4);
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.8;
+            margin-bottom: 2.5rem;
+        }
+
+        .mic-container {
+            position: relative;
+            width: 180px;
+            height: 180px;
+            margin: 2rem 0;
+        }
+
+        .mic-button {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(145deg, #2a2a4a, #1e1e38);
+            border: 5px solid #5a7aff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow:
+                0 10px 30px rgba(0, 0, 0, 0.6),
+                inset 0 0 20px rgba(90, 122, 255, 0.15);
+            user-select: none;
+        }
+
+        .mic-button.listening {
+            border-color: #00ff9d;
+            box-shadow:
+                0 0 60px rgba(0, 255, 157, 0.5),
+                inset 0 0 30px rgba(0, 255, 157, 0.3);
+            animation: pulse 2s infinite ease-in-out;
+        }
+
+        .mic-button.hit {
+            animation: hit-flash 0.4s ease-out;
+            border-color: #ff6b6b;
+            box-shadow: 0 0 80px rgba(255, 107, 107, 0.7);
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.08);
+            }
+        }
+
+        @keyframes hit-flash {
+            0% {
+                transform: scale(1.3);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* Simple volume bars visualizer */
+        .visualizer {
+            display: flex;
+            gap: 6px;
+            height: 80px;
+            align-items: flex-end;
+            margin: 1.5rem 0;
+            opacity: 0.9;
+        }
+
+        .bar {
+            width: 10px;
+            background: linear-gradient(to top, #5a7aff, #00ff9d);
+            border-radius: 5px;
+            transition: height 0.08s ease;
+            box-shadow: 0 0 12px rgba(90, 122, 255, 0.4);
+        }
+
+        .status {
+            font-size: 1.4rem;
+            margin: 1rem 0 2rem;
+            min-height: 1.8rem;
+            opacity: 0.85;
+        }
+
+        .instructions {
+            max-width: 500px;
+            text-align: center;
+            opacity: 0.7;
+            line-height: 1.6;
+            font-size: 1.1rem;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Don't Hit! 😤</h1>
+    <div class="subtitle">Shhh... stay calm... or else!</div>
+
+    <div class="mic-container">
+        <div class="mic-button" id="micBtn">🎤</div>
+    </div>
+
+    <div class="visualizer" id="visualizer">
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+    </div>
+
+    <div class="status" id="status">Ready... don't do anything stupid 😏</div>
+
+    <div class="instructions">
+        Click the mic button to allow access.<br>
+        Then try very hard NOT to hit anything... good luck!
+    </div>
+
+    <audio id="sound" src="hit.mp3"></audio>
+
+
+    <script src="/js/index.js"></script>
+
+</body>
+
+</html>
